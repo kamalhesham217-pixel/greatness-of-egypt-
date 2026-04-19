@@ -1,0 +1,756 @@
+```html
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دليل مبادرة ومسابقة عظمة وجلال مصر 2026</title>
+    <meta name="description" content="الدليل الرسمي لمبادرة ومسابقة عظمة وجلال مصر 2026 - وزارة التربية والتعليم والتعليم الفني">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#0A192F',
+                        secondary: '#112240',
+                        accent: '#D4AF37',
+                        'accent-light': '#F4E4BC',
+                        'accent-dark': '#B8860B',
+                    },
+                    fontFamily: {
+                        sans: ['"Segoe UI"', 'Tahoma', 'Geneva', 'Verdana', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0A192F;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #D4AF37;
+            border-radius: 5px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #B8860B;
+        }
+        
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.8s ease-out forwards;
+        }
+        .delay-100 { animation-delay: 0.1s; }
+        .delay-200 { animation-delay: 0.2s; }
+        .delay-300 { animation-delay: 0.3s; }
+        
+        /* Accordion Styles */
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+        }
+        .accordion-content.active {
+            max-height: 2000px; /* Arbitrary large value */
+        }
+        .accordion-icon {
+            transition: transform 0.3s ease;
+        }
+        .accordion-item.active .accordion-icon {
+            transform: rotate(180deg);
+        }
+
+        /* Hero Parallax */
+        .hero-bg {
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+        
+        /* Print Styles */
+        @media print {
+            .no-print { display: none !important; }
+            .print-break { page-break-before: always; }
+            body { background: white; color: black; }
+            .text-white { color: black !important; }
+            .bg-primary { background: white !important; }
+            .bg-secondary { background: #f3f4f6 !important; }
+            .border-accent { border-color: #333 !important; }
+        }
+    </style>
+</head>
+<body class="font-sans bg-gray-50 text-gray-800 antialiased">
+
+    <!-- Navbar -->
+    <nav class="fixed w-full z-50 bg-primary/95 backdrop-blur-sm shadow-lg text-white transition-all duration-300" id="navbar">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <i class="fas fa-landmark text-accent text-2xl"></i>
+                <h1 class="text-lg md:text-xl font-bold text-accent">عظمة وجلال مصر 2026</h1>
+            </div>
+            
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex gap-6 text-sm font-medium">
+                <a href="#about" class="hover:text-accent transition">عن المبادرة</a>
+                <a href="#tracks" class="hover:text-accent transition">مسارات المسابقة</a>
+                <a href="#projects" class="hover:text-accent transition">المشروعات القومية</a>
+                <a href="#schedule" class="hover:text-accent transition">جدول المسابقة</a>
+                <a href="#goals" class="hover:text-accent transition">أهداف المسابقة</a>
+                <a href="#prizes" class="hover:text-accent transition">الجوائز</a>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button class="md:hidden text-accent text-2xl" id="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div class="md:hidden bg-secondary hidden border-t border-gray-700" id="mobile-menu">
+            <div class="flex flex-col p-4 gap-4">
+                <a href="#about" class="hover:text-accent transition">عن المبادرة</a>
+                <a href="#tracks" class="hover:text-accent transition">مسارات المسابقة</a>
+                <a href="#projects" class="hover:text-accent transition">المشروعات القومية</a>
+                <a href="#schedule" class="hover:text-accent transition">جدول المسابقة</a>
+                <a href="#goals" class="hover:text-accent transition">أهداف المسابقة</a>
+                <a href="#prizes" class="hover:text-accent transition">الجوائز</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative h-screen flex items-center justify-center text-center px-4 overflow-hidden">
+        <div class="absolute inset-0 hero-bg z-0" style="background-image: url('https://image.qwenlm.ai/public_source/792f0771-af54-42fe-8cf8-4a26cedab8bf/1d78f08a9-5e65-434a-b52c-772cfda64e3d.png');"></div>
+        <div class="absolute inset-0 bg-primary/80 z-10"></div>
+        
+        <div class="relative z-20 max-w-4xl mx-auto text-white">
+            <div class="animate-fade-in">
+                <span class="bg-accent text-primary px-4 py-1 rounded-full text-sm font-bold mb-4 inline-block">وزارة التربية والتعليم والتعليم الفني</span>
+                <h1 class="text-4xl md:text-6xl lg:text-7xl font-bold mb-6 leading-tight">
+                    مبادرة ومسابقة <br>
+                    <span class="text-accent">عظمة وجلال مصر 2026</span>
+                </h1>
+                <p class="text-lg md:text-xl mb-8 text-gray-200 max-w-2xl mx-auto">
+                    دليل شامل للمسابقة، المشروعات القومية، وأهداف تعزيز الانتماء والهوية المصرية لدى الطلاب.
+                </p>
+                <div class="flex flex-col md:flex-row gap-4 justify-center">
+                    <a href="#tracks" class="bg-accent hover:bg-accent-dark text-primary font-bold py-3 px-8 rounded-lg transition shadow-lg transform hover:-translate-y-1">
+                        <i class="fas fa-book-open ml-2"></i> استعرض المسارات
+                    </a>
+                    <a href="#schedule" class="border-2 border-white hover:bg-white hover:text-primary font-bold py-3 px-8 rounded-lg transition">
+                        <i class="fas fa-calendar-alt ml-2"></i> جدول المسابقة
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce text-white z-20">
+            <i class="fas fa-chevron-down text-3xl"></i>
+        </div>
+    </header>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-primary mb-4">عن المبادرة</h2>
+                <div class="w-24 h-1 bg-accent mx-auto rounded"></div>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="space-y-6 text-lg leading-relaxed text-gray-700">
+                    <p>
+                        تنظم وزارة التربية والتعليم والتعليم الفني ممثلة في الإدارة العامة للموهوبين والتعلم الذكي بالتعاون مع مؤسسة قاب قوسين للعلوم والتكنولوجيا مبادرة <strong>"عظمة وجلال مصر"</strong>.
+                    </p>
+                    <p>
+                        تهدف المبادرة إلى تعزيز الانتماء والهوية المصرية لدى الطلاب من خلال مسابقة شاملة تغطي الجوانب التاريخية، الجغرافية، الثقافية، والإنجازات الحديثة للدولة المصرية في عهد الجمهورية الجديدة.
+                    </p>
+                    <div class="bg-gray-100 p-6 rounded-lg border-r-4 border-accent">
+                        <h3 class="font-bold text-primary mb-2">التنسيق العام</h3>
+                        <p class="text-sm">أ/ نادر حسن - مسئول الموهوبين والتعلم الذكي</p>
+                        <p class="text-sm">للتواصل: 01118399941</p>
+                    </div>
+                </div>
+                <div class="relative rounded-xl overflow-hidden shadow-2xl h-80 md:h-96">
+                     <img src="https://image.qwenlm.ai/public_source/792f0771-af54-42fe-8cf8-4a26cedab8bf/17f845649-c613-42eb-956c-2f39481fe779.png" alt="Egyptian Students" class="w-full h-full object-cover">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tracks Section -->
+    <section id="tracks" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-primary mb-4">محاور المسابقة (100 درجة)</h2>
+                <p class="text-gray-600">تتكون المسابقة من 5 محاور رئيسية، كل محور يتضمن 20 درجة.</p>
+                <div class="w-24 h-1 bg-accent mx-auto rounded mt-4"></div>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Track 1 -->
+                <div class="bg-white p-8 rounded-xl shadow-md hover:shadow-xl transition border-t-4 border-accent">
+                    <div class="text-accent text-4xl mb-4"><i class="fas fa-scroll"></i></div>
+                    <h3 class="text-xl font-bold text-primary mb-3">المحور الأول: التميز التاريخي</h3>
+                    <p class="text-gray-600 text-sm mb-4">الحضارة المصرية القديمة وأقدميتها التي تمتد لأكثر من 5000 سنة.</p>
+                    <ul class="text-sm text-gray-500 space-y-2">
+                        <li><i class="fas fa-check text-green-500 ml-2"></i>أول حكومة مركزية منظمة</li>
+                        <li><i class="fas fa-check text-green-500 ml-2"></i>اختراع الكتابة والهندسة</li>
+                        <li><i class="fas fa-check text-green-500 ml-2"></i>علوم الطب والتحنيط</li>
+                    </ul>
+                </div>
+
+                <!-- Track 2 -->
+                <div class="bg-white p-8 rounded-xl shadow-md hover:shadow-xl transition border-t-4 border-accent">
+                    <div class="text-accent text-4xl mb-4"><i class="fas fa-globe-africa"></i></div>
+                    <h3 class="text-xl font-bold text-primary mb-3">المحور الثاني: التميز الجغرافي والاستراتيجي</h3>
+                    <p class="text-gray-600 text-sm mb-4">الموقع الجغرافي الفريد لمصر كقلب للعالم القديم والجديد.</p>
+                    <ul class="text-sm text-gray-500 space-y-2">
+                        <li><i class="fas fa-check text-green-500 ml-2"></i>قناة السويس وطول نهر النيل</li>
+                        <li><i class="fas fa-check text-green-500 ml-2"></i>الثروات المعدنية والسمكية</li>
+                        <li><i class="fas fa-check text-green-500 ml-2"></i>حماية الحدود والعمق الاستراتيجي</li>
+                    </ul>
+                </div>
+
+                <!-- Track 3 -->
+                <div class="bg-white p-8 rounded-xl shadow-md hover:shadow-xl transition border-t-4 border-accent">
+                    <div class="text-accent text-4xl mb-4"><i class="fas fa-theater-masks"></i></div>
+                    <h3 class="text-xl font-bold text-primary mb-3">المحور الثالث: الثقافة والقوة الناعمة</h3>
+                    <p class="text-gray-600 text-sm mb-4">الأزهر الشريف، الكنيسة المصرية، والأدب والفنون.</p>
+                    <ul class="text-sm text-gray-500 space-y-2">
+                        <li><i class="fas fa-check text-green-500 ml-2"></i>أقدم مؤسسة تعليمية (الأزهر)</li>
+                        <li><i class="fas fa-check text-green-500 ml-2"></i>ريادة السينما والموسيقى</li>
+                        <li><i class="fas fa-check text-green-500 ml-2"></i>الطب المصري وتأثيره العالمي</li>
+                    </ul>
+                </div>
+
+                <!-- Track 4 -->
+                <div class="bg-white p-8 rounded-xl shadow-md hover:shadow-xl transition border-t-4 border-accent">
+                    <div class="text-accent text-4xl mb-4"><i class="fas fa-city"></i></div>
+                    <h3 class="text-xl font-bold text-primary mb-3">المحور الرابع: الجمهورية الجديدة</h3>
+                    <p class="text-gray-600 text-sm mb-4">أهم المشروعات القومية والإنجازات الحديثة.</p>
+                    <ul class="text-sm text-gray-500 space-y-2">
+                        <li><i class="fas fa-check text-green-500 ml-2"></i>العاصمة الإدارية والمدن الذكية</li>
+                        <li><i class="fas fa-check text-green-500 ml-2"></i>حياة كريمة وتطوير الريف</li>
+                        <li><i class="fas fa-check text-green-500 ml-2"></i>مشروعات الطاقة والنقل</li>
+                    </ul>
+                </div>
+
+                <!-- Track 5 -->
+                <div class="bg-white p-8 rounded-xl shadow-md hover:shadow-xl transition border-t-4 border-accent">
+                    <div class="text-accent text-4xl mb-4"><i class="fas fa-users"></i></div>
+                    <h3 class="text-xl font-bold text-primary mb-3">المحور الخامس: المستقبل والمواطنة</h3>
+                    <p class="text-gray-600 text-sm mb-4">تعزيز قيم الانتماء، المواطنة الرقمية، والعمل الجماعي.</p>
+                    <ul class="text-sm text-gray-500 space-y-2">
+                        <li><i class="fas fa-check text-green-500 ml-2"></i>نسيج الوطن الواحد</li>
+                        <li><i class="fas fa-check text-green-500 ml-2"></i>التسامح وقبول الآخر</li>
+                        <li><i class="fas fa-check text-green-500 ml-2"></i>الحفاظ على الهوية المصرية</li>
+                    </ul>
+                </div>
+                
+                <!-- Summary Card -->
+                <div class="bg-primary p-8 rounded-xl shadow-md text-white flex flex-col justify-center items-center text-center">
+                    <i class="fas fa-trophy text-accent text-5xl mb-4"></i>
+                    <h3 class="text-2xl font-bold mb-2">إجمالي الدرجات</h3>
+                    <p class="text-4xl font-bold text-accent">100 درجة</p>
+                    <p class="text-sm mt-2 opacity-80">موزعة على 5 محاور (20 درجة لكل محور)</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-primary mb-4">أهم المشروعات القومية (100 مشروع)</h2>
+                <p class="text-gray-600 mb-8">قائمة بالمشروعات العملاقة التي غيرت وجه مصر، مصنفة حسب القطاعات.</p>
+                
+                <!-- Search -->
+                <div class="max-w-md mx-auto relative">
+                    <input type="text" id="project-search" placeholder="ابحث عن مشروع..." class="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:border-accent focus:outline-none transition">
+                    <i class="fas fa-search absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                </div>
+            </div>
+
+            <div class="space-y-4" id="projects-list">
+                <!-- Category 1 -->
+                <div class="accordion-item border border-gray-200 rounded-lg overflow-hidden">
+                    <button class="accordion-btn w-full flex justify-between items-center p-5 bg-gray-50 hover:bg-gray-100 transition text-right">
+                        <span class="font-bold text-lg text-primary flex items-center gap-3">
+                            <i class="fas fa-bolt text-yellow-500"></i>
+                            أولاً: مشروعات الطاقة والأولويات القصوى
+                        </span>
+                        <i class="fas fa-chevron-down accordion-icon text-gray-400"></i>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="p-5 bg-white border-t border-gray-100">
+                            <ul class="list-disc list-inside space-y-2 text-gray-700">
+                                <li>محطة الضبعة للطاقة النووية السلمية.</li>
+                                <li>محطة بنبان للطاقة الشمسية (أكبر محطة في العالم).</li>
+                                <li>مشروعات غازات الظهر والظهر البحري.</li>
+                                <li>مجمع بترول السويس وتكرير أسيوط.</li>
+                                <li>مشروعات إنتاج الهيدروجين الأخضر.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Category 2 -->
+                <div class="accordion-item border border-gray-200 rounded-lg overflow-hidden">
+                    <button class="accordion-btn w-full flex justify-between items-center p-5 bg-gray-50 hover:bg-gray-100 transition text-right">
+                        <span class="font-bold text-lg text-primary flex items-center gap-3">
+                            <i class="fas fa-road text-blue-500"></i>
+                            ثانياً: النقل والمواصلات واللوجستيات
+                        </span>
+                        <i class="fas fa-chevron-down accordion-icon text-gray-400"></i>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="p-5 bg-white border-t border-gray-100">
+                            <ul class="list-disc list-inside space-y-2 text-gray-700">
+                                <li>توسعة قناة السويس وتفريعة القناة الجديدة.</li>
+                                <li>شبكة الطرق القومية (7000 كم).</li>
+                                <li>الخط الثالث لمترو الأنفاق والقطار الكهربائي LRT.</li>
+                                <li>مشروع المونوريل (العاصمة الإدارية - السادس من أكتوبر).</li>
+                                <li>تطوير السكة الحديد والقطارات المكيفة.</li>
+                                <li>محور روض الفرج والكباري العملاقة.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Category 3 -->
+                <div class="accordion-item border border-gray-200 rounded-lg overflow-hidden">
+                    <button class="accordion-btn w-full flex justify-between items-center p-5 bg-gray-50 hover:bg-gray-100 transition text-right">
+                        <span class="font-bold text-lg text-primary flex items-center gap-3">
+                            <i class="fas fa-building text-purple-500"></i>
+                            ثالثاً: المدن الجديدة والعمران
+                        </span>
+                        <i class="fas fa-chevron-down accordion-icon text-gray-400"></i>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="p-5 bg-white border-t border-gray-100">
+                            <ul class="list-disc list-inside space-y-2 text-gray-700">
+                                <li>العاصمة الإدارية الجديدة (حي الوزارات، الحي الحكومي).</li>
+                                <li>مدينة العلمين الجديدة (مدينة الفنون، مدينة التراث).</li>
+                                <li>مدينة المنصورة الجديدة ومدن الصعيد الجديدة.</li>
+                                <li>مشروع "سكن لكل المصريين" والإسكان الاجتماعي.</li>
+                                <li>تطوير المناطق العشوائية (عشوائيات مصر).</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Category 4 -->
+                <div class="accordion-item border border-gray-200 rounded-lg overflow-hidden">
+                    <button class="accordion-btn w-full flex justify-between items-center p-5 bg-gray-50 hover:bg-gray-100 transition text-right">
+                        <span class="font-bold text-lg text-primary flex items-center gap-3">
+                            <i class="fas fa-tractor text-green-500"></i>
+                            رابعاً: الأمن الغذائي والزراعة
+                        </span>
+                        <i class="fas fa-chevron-down accordion-icon text-gray-400"></i>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="p-5 bg-white border-t border-gray-100">
+                            <ul class="list-disc list-inside space-y-2 text-gray-700">
+                                <li>مشروع المليون ونصف المليون فدان.</li>
+                                <li>مشروع مستقبل مصر للإنتاج الزراعي.</li>
+                                <li>مشروعات توشكى وشرق العوينات.</li>
+                                <li>مشروع الصوب الزراعية العملاقة.</li>
+                                <li>محطات معالجة مياه الصرف (بحر البقر، الحمام).</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Category 5 -->
+                <div class="accordion-item border border-gray-200 rounded-lg overflow-hidden">
+                    <button class="accordion-btn w-full flex justify-between items-center p-5 bg-gray-50 hover:bg-gray-100 transition text-right">
+                        <span class="font-bold text-lg text-primary flex items-center gap-3">
+                            <i class="fas fa-industry text-orange-500"></i>
+                            خامساً: الصناعة والتجارة
+                        </span>
+                        <i class="fas fa-chevron-down accordion-icon text-gray-400"></i>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="p-5 bg-white border-t border-gray-100">
+                            <ul class="list-disc list-inside space-y-2 text-gray-700">
+                                <li>المنطقة الصناعية بقناة السويس (العين السخنة).</li>
+                                <li>مجمع مصانع الغزل والنسيج بالمحلة الكبرى.</li>
+                                <li>مصنع السيارات الكهربائية (نصر - EGYPTIAN AUTO).</li>
+                                <li>مدينة الدواء (جيبتو فارما).</li>
+                                <li>مجمع الأسمدة الفوسفاتية بالساحل الشمالي.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                 <!-- Category 6 -->
+                 <div class="accordion-item border border-gray-200 rounded-lg overflow-hidden">
+                    <button class="accordion-btn w-full flex justify-between items-center p-5 bg-gray-50 hover:bg-gray-100 transition text-right">
+                        <span class="font-bold text-lg text-primary flex items-center gap-3">
+                            <i class="fas fa-heartbeat text-red-500"></i>
+                            سادساً: الصحة والتنمية الاجتماعية
+                        </span>
+                        <i class="fas fa-chevron-down accordion-icon text-gray-400"></i>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="p-5 bg-white border-t border-gray-100">
+                            <ul class="list-disc list-inside space-y-2 text-gray-700">
+                                <li>مبادرة "حياة كريمة" لتطوير الريف المصري.</li>
+                                <li>مبادرة "100 مليون صحة" للقضاء على فيروس سي.</li>
+                                <li>قانون التأمين الصحي الشامل.</li>
+                                <li>بناء المستشفيات النموذجية والمراكز الطبية المتخصصة.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                 <!-- Category 7 -->
+                 <div class="accordion-item border border-gray-200 rounded-lg overflow-hidden">
+                    <button class="accordion-btn w-full flex justify-between items-center p-5 bg-gray-50 hover:bg-gray-100 transition text-right">
+                        <span class="font-bold text-lg text-primary flex items-center gap-3">
+                            <i class="fas fa-graduation-cap text-indigo-500"></i>
+                            سابعاً: التعليم والبحث العلمي
+                        </span>
+                        <i class="fas fa-chevron-down accordion-icon text-gray-400"></i>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="p-5 bg-white border-t border-gray-100">
+                            <ul class="list-disc list-inside space-y-2 text-gray-700">
+                                <li>الجامعات الأهلية والدولية (الملك سلمان، الجلالة، العلمين).</li>
+                                <li>الجامعة المصرية للتعلم الذكي والتكنولوجيا.</li>
+                                <li>منصة "مصر الرقمية" للخدمات الحكومية.</li>
+                                <li>مبادرة "بنك المعرفة المصري".</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                 <!-- Category 8 -->
+                 <div class="accordion-item border border-gray-200 rounded-lg overflow-hidden">
+                    <button class="accordion-btn w-full flex justify-between items-center p-5 bg-gray-50 hover:bg-gray-100 transition text-right">
+                        <span class="font-bold text-lg text-primary flex items-center gap-3">
+                            <i class="fas fa-pyramid text-yellow-600"></i>
+                            ثامناً: السياحة والآثار
+                        </span>
+                        <i class="fas fa-chevron-down accordion-icon text-gray-400"></i>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="p-5 bg-white border-t border-gray-100">
+                            <ul class="list-disc list-inside space-y-2 text-gray-700">
+                                <li>المتحف المصري الكبير (GEM).</li>
+                                <li>متحف الحضارة الوطنية وقاعة المومياوات الملكية.</li>
+                                <li>تطوير منطقة الأهرامات (أبو الهول).</li>
+                                <li>تطوير منطقة سيراميكوس بالإسكندرية.</li>
+                                <li>افتتاح طريق الكباش بالأقصر.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Schedule Section -->
+    <section id="schedule" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-primary mb-4">جدول المسابقة والمحافظات</h2>
+                <p class="text-gray-600">مواعيد إقامة المسابقة بالمحافظات المختلفة (أبريل - مايو 2026).</p>
+                <div class="w-24 h-1 bg-accent mx-auto rounded mt-4"></div>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-right">
+                        <thead class="bg-primary text-white">
+                            <tr>
+                                <th class="p-4">م</th>
+                                <th class="p-4">المحافظة</th>
+                                <th class="p-4">التاريخ</th>
+                                <th class="p-4">اليوم</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-200">
+                            <tr class="hover:bg-gray-50"><td class="p-4">1</td><td class="p-4 font-medium">القاهرة</td><td class="p-4">16 أبريل</td><td class="p-4">الخميس</td></tr>
+                            <tr class="hover:bg-gray-50"><td class="p-4">2</td><td class="p-4 font-medium">الجيزة</td><td class="p-4">19 أبريل</td><td class="p-4">الأحد</td></tr>
+                            <tr class="hover:bg-gray-50"><td class="p-4">3</td><td class="p-4 font-medium">الشرقية</td><td class="p-4">15 أبريل</td><td class="p-4">الأربعاء</td></tr>
+                            <tr class="hover:bg-gray-50"><td class="p-4">4</td><td class="p-4 font-medium">البحر الأحمر</td><td class="p-4">21 أبريل</td><td class="p-4">الثلاثاء</td></tr>
+                            <tr class="hover:bg-gray-50"><td class="p-4">5</td><td class="p-4 font-medium">القليوبية</td><td class="p-4">22 أبريل</td><td class="p-4">الأربعاء</td></tr>
+                            <tr class="hover:bg-gray-50"><td class="p-4">6</td><td class="p-4 font-medium">المنيا</td><td class="p-4">30 أبريل</td><td class="p-4">الخميس</td></tr>
+                            <tr class="hover:bg-gray-50"><td class="p-4">7</td><td class="p-4 font-medium">سوهاج</td><td class="p-4">28 أبريل</td><td class="p-4">الثلاثاء</td></tr>
+                            <tr class="hover:bg-gray-50"><td class="p-4">8</td><td class="p-4 font-medium">الغربية</td><td class="p-4">28 أبريل</td><td class="p-4">الثلاثاء</td></tr>
+                            <tr class="hover:bg-gray-50"><td class="p-4">9</td><td class="p-4 font-medium">أسيوط</td><td class="p-4">11 مايو</td><td class="p-4">الإثنين</td></tr>
+                            <tr class="hover:bg-gray-50"><td class="p-4">10</td><td class="p-4 font-medium">المنوفية</td><td class="p-4">19 أبريل</td><td class="p-4">الأحد</td></tr>
+                            <tr class="hover:bg-gray-50"><td class="p-4">11</td><td class="p-4 font-medium">قنا</td><td class="p-4">12 مايو</td><td class="p-4">الثلاثاء</td></tr>
+                            <tr class="hover:bg-gray-50"><td class="p-4">12</td><td class="p-4 font-medium">كفر الشيخ</td><td class="p-4">27 أبريل</td><td class="p-4">الإثنين</td></tr>
+                            <tr class="hover:bg-gray-50"><td class="p-4">13</td><td class="p-4 font-medium">الإسكندرية</td><td class="p-4">21 أبريل</td><td class="p-4">الثلاثاء</td></tr>
+                            <tr class="hover:bg-gray-50"><td class="p-4">14</td><td class="p-4 font-medium">البحيرة</td><td class="p-4">29 أبريل</td><td class="p-4">الأربعاء</td></tr>
+                            <tr class="hover:bg-gray-50"><td class="p-4">15</td><td class="p-4 font-medium">الفيوم</td><td class="p-4">7 مايو</td><td class="p-4">الخميس</td></tr>
+                            <tr class="hover:bg-gray-50"><td class="p-4">16</td><td class="p-4 font-medium">بني سويف</td><td class="p-4">10 مايو</td><td class="p-4">الأحد</td></tr>
+                            <tr class="hover:bg-gray-50"><td class="p-4">17</td><td class="p-4 font-medium">أسوان</td><td class="p-4">13 مايو</td><td class="p-4">الأربعاء</td></tr>
+                            <tr class="hover:bg-gray-50"><td class="p-4">18</td><td class="p-4 font-medium">دمياط</td><td class="p-4">6 مايو</td><td class="p-4">الأربعاء</td></tr>
+                            <tr class="hover:bg-gray-50"><td class="p-4">19</td><td class="p-4 font-medium">الإسماعيلية</td><td class="p-4">23 أبريل</td><td class="p-4">الخميس</td></tr>
+                            <tr class="hover:bg-gray-50"><td class="p-4">20</td><td class="p-4 font-medium">بورسعيد</td><td class="p-4">19 أبريل</td><td class="p-4">الأحد</td></tr>
+                            <tr class="hover:bg-gray-50"><td class="p-4">21</td><td class="p-4 font-medium">السويس</td><td class="p-4">21 أبريل</td><td class="p-4">الثلاثاء</td></tr>
+                            <tr class="hover:bg-gray-50"><td class="p-4">22</td><td class="p-4 font-medium">شمال سيناء</td><td class="p-4">5 مايو</td><td class="p-4">الثلاثاء</td></tr>
+                            <tr class="hover:bg-gray-50"><td class="p-4">23</td><td class="p-4 font-medium">جنوب سيناء</td><td class="p-4">28 أبريل</td><td class="p-4">الثلاثاء</td></tr>
+                            <tr class="hover:bg-gray-50"><td class="p-4">24</td><td class="p-4 font-medium">مطروح</td><td class="p-4">24 مايو</td><td class="p-4">الأحد</td></tr>
+                            <tr class="hover:bg-gray-50"><td class="p-4">25</td><td class="p-4 font-medium">الوادي الجديد</td><td class="p-4">25 أبريل</td><td class="p-4">السبت</td></tr>
+                            <tr class="hover:bg-gray-50"><td class="p-4">26</td><td class="p-4 font-medium">الدقهلية</td><td class="p-4">11 مايو</td><td class="p-4">الإثنين</td></tr>
+                            <tr class="hover:bg-gray-50"><td class="p-4">27</td><td class="p-4 font-medium">الأقصر</td><td class="p-4">11 مايو</td><td class="p-4">الإثنين</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="p-4 bg-gray-50 text-center text-sm text-gray-500 border-t">
+                    * يتم إرسال الدعوات الرسمية للإدارات التعليمية من قبل الوزارة.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Goals Section -->
+    <section id="goals" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-primary mb-4">أهداف المسابقة (50 هدفاً)</h2>
+                <p class="text-gray-600">المحاور الخمسة لأهداف المسابقة (10 أهداف لكل محور).</p>
+                <div class="w-24 h-1 bg-accent mx-auto rounded mt-4"></div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Goal 1 -->
+                <div class="bg-gray-50 p-6 rounded-lg border-r-4 border-accent">
+                    <h3 class="font-bold text-lg text-primary mb-3"><i class="fas fa-flag text-accent ml-2"></i>تعزيز الهوية الوطنية</h3>
+                    <ul class="list-disc list-inside text-sm text-gray-600 space-y-1">
+                        <li>غرس قيم الولاء والانتماء للدولة المصرية.</li>
+                        <li>تعزيز الفخر بالهوية المصرية وتاريخها العريق.</li>
+                        <li>ربط الطالب بوطنه من خلال الحقائق والأرقام.</li>
+                        <li>إحياء مفهوم "مصر أم الحضارات" في وجدان الطالب.</li>
+                    </ul>
+                </div>
+
+                <!-- Goal 2 -->
+                <div class="bg-gray-50 p-6 rounded-lg border-r-4 border-blue-500">
+                    <h3 class="font-bold text-lg text-primary mb-3"><i class="fas fa-eye text-blue-500 ml-2"></i>التوعية بالإنجازات</h3>
+                    <ul class="list-disc list-inside text-sm text-gray-600 space-y-1">
+                        <li>تعريف الطلاب بأهم المشروعات القومية وأثرها.</li>
+                        <li>فهم دور المشروعات الكبرى في دعم الاقتصاد.</li>
+                        <li>إبراز دور مصر كمركز إقليمي للطاقة واللوجستيات.</li>
+                        <li>ربط الإنجازات الحديثة بتضحيات الأجداد.</li>
+                    </ul>
+                </div>
+
+                <!-- Goal 3 -->
+                <div class="bg-gray-50 p-6 rounded-lg border-r-4 border-green-500">
+                    <h3 class="font-bold text-lg text-primary mb-3"><i class="fas fa-paint-brush text-green-500 ml-2"></i>تنمية المهارات الإبداعية</h3>
+                    <ul class="list-disc list-inside text-sm text-gray-600 space-y-1">
+                        <li>اكتشاف المواهب في الفنون التشكيلية والأدب.</li>
+                        <li>تنمية مهارات البحث والجمع بين المعلومات.</li>
+                        <li>تحويل الحقائق الجافة إلى أعمال فنية مؤثرة.</li>
+                        <li>توفير منصة لعرض إبداعات الطلاب الموهوبين.</li>
+                    </ul>
+                </div>
+
+                <!-- Goal 4 -->
+                <div class="bg-gray-50 p-6 rounded-lg border-r-4 border-purple-500">
+                    <h3 class="font-bold text-lg text-primary mb-3"><i class="fas fa-laptop-code text-purple-500 ml-2"></i>التحول الرقمي</h3>
+                    <ul class="list-disc list-inside text-sm text-gray-600 space-y-1">
+                        <li>نشر المحتوى الرقمي الهادف على منصات التواصل.</li>
+                        <li>تدريب الطلاب على إنتاج محتوى رقمي مؤثر.</li>
+                        <li>تعزيز مفهوم "المواطنة الرقمية" والمسؤولية.</li>
+                        <li>استخدام التكنولوجيا في توثيق الإنجازات الوطنية.</li>
+                    </ul>
+                </div>
+
+                <!-- Goal 5 -->
+                <div class="bg-gray-50 p-6 rounded-lg border-r-4 border-red-500">
+                    <h3 class="font-bold text-lg text-primary mb-3"><i class="fas fa-hands-helping text-red-500 ml-2"></i>رعاية الشباب وتمكينهم</h3>
+                    <ul class="list-disc list-inside text-sm text-gray-600 space-y-1">
+                        <li>غرس روح التفاؤل والقدرة على التعامل مع المستقبل.</li>
+                        <li>ربط التفوق الدراسي بالإبداع الوطني.</li>
+                        <li>إعداد جيل قادر على المنافسة العالمية بفخر.</li>
+                        <li>تعزيز قيم العمل والإخلاص في الأداء.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Prizes Section -->
+    <section id="prizes" class="py-20 bg-primary text-white relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10" style="background-image: url('https://image.qwenlm.ai/public_source/792f0771-af54-42fe-8cf8-4a26cedab8bf/1b251b4a3-c19e-45dd-91db-4a0ef4218119.png'); background-size: cover;"></div>
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-accent mb-4">الجوائز والتكريمات</h2>
+                <p class="text-gray-300">تكرم الوزارة الطلاب الفائزين بمجموعة من الجوائز القيمة.</p>
+                <div class="w-24 h-1 bg-accent mx-auto rounded mt-4"></div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8 text-center">
+                <div class="bg-secondary/50 p-8 rounded-xl border border-accent/30 hover:border-accent transition transform hover:-translate-y-2">
+                    <i class="fas fa-medal text-5xl text-yellow-400 mb-4"></i>
+                    <h3 class="text-xl font-bold mb-2">المركز الأول</h3>
+                    <p class="text-gray-300 text-sm">شهادة تقدير + هدية عينية + تكريم في الاحتفالية الكبرى + رحلة علمية.</p>
+                </div>
+                <div class="bg-secondary/50 p-8 rounded-xl border border-accent/30 hover:border-accent transition transform hover:-translate-y-2">
+                    <i class="fas fa-medal text-5xl text-gray-300 mb-4"></i>
+                    <h3 class="text-xl font-bold mb-2">المركز الثاني</h3>
+                    <p class="text-gray-300 text-sm">شهادة تقدير + هدية عينية + تكريم في الاحتفالية الكبرى.</p>
+                </div>
+                <div class="bg-secondary/50 p-8 rounded-xl border border-accent/30 hover:border-accent transition transform hover:-translate-y-2">
+                    <i class="fas fa-medal text-5xl text-yellow-700 mb-4"></i>
+                    <h3 class="text-xl font-bold mb-2">المركز الثالث</h3>
+                    <p class="text-gray-300 text-sm">شهادة تقدير + هدية عينية + تكريم في الاحتفالية الكبرى.</p>
+                </div>
+            </div>
+            
+            <div class="mt-12 bg-accent/10 p-6 rounded-lg border border-accent/20 text-center">
+                <h3 class="font-bold text-accent mb-2">جوائز خاصة للمعلمين والمشرفين</h3>
+                <p class="text-sm text-gray-300">يتم تكريم المعلمين والمشرفين الذين ساهموا في تأهيل الطلاب وتحقيق المراكز المتقدمة بشهادات تقدير من الوزارة.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-secondary text-white py-12 border-t border-gray-700">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-3 gap-8 mb-8">
+                <div>
+                    <h4 class="text-accent font-bold text-lg mb-4">عظمة وجلال مصر 2026</h4>
+                    <p class="text-sm text-gray-400 leading-relaxed">
+                        مبادرة تهدف إلى ترسيخ قيم الانتماء والفخر بالوطن لدى أبناء مصر، وتعزيز الهوية المصرية من خلال مسابقة شاملة تغطي تاريخ وحاضر ومستقبل مصر.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="text-accent font-bold text-lg mb-4">روابط هامة</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="https://moe.gov.eg" target="_blank" class="hover:text-accent transition">وزارة التربية والتعليم</a></li>
+                        <li><a href="https://www.facebook.com/share/p/1Uaur3c7K4/" target="_blank" class="hover:text-accent transition"><i class="fab fa-facebook ml-2"></i>صفحة المبادرة على فيسبوك</a></li>
+                        <li><a href="#" onclick="window.print()" class="hover:text-accent transition"><i class="fas fa-print ml-2"></i>طباعة الدليل</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-accent font-bold text-lg mb-4">تواصل معنا</h4>
+                    <p class="text-sm text-gray-400 mb-2">مسئول التنسيق: أ/ نادر حسن</p>
+                    <p class="text-sm text-gray-400 mb-4">للتواصل والاستفسار: 01118399941</p>
+                    <div class="flex gap-4">
+                        <a href="#" class="text-gray-400 hover:text-accent transition text-xl"><i class="fab fa-facebook"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-accent transition text-xl"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-accent transition text-xl"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 pt-8 text-center text-sm text-gray-500">
+                <p>&copy; 2026 وزارة التربية والتعليم والتعليم الفني. جميع الحقوق محفوظة.</p>
+                <p class="mt-2">تم إعداد هذا الدليل الإلكتروني بناءً على الملف الرسمي للمبادرة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button id="back-to-top" class="fixed bottom-8 left-8 bg-accent text-primary w-12 h-12 rounded-full shadow-lg flex items-center justify-center hover:bg-accent-dark transition transform translate-y-20 opacity-0 z-50">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Accordion Functionality
+        const accordions = document.querySelectorAll('.accordion-btn');
+        
+        accordions.forEach(accordion => {
+            accordion.addEventListener('click', function() {
+                const item = this.parentElement;
+                const content = this.nextElementSibling;
+                
+                // Close others
+                document.querySelectorAll('.accordion-item').forEach(otherItem => {
+                    if (otherItem !== item) {
+                        otherItem.classList.remove('active');
+                        otherItem.querySelector('.accordion-content').classList.remove('active');
+                    }
+                });
+                
+                // Toggle current
+                item.classList.toggle('active');
+                content.classList.toggle('active');
+            });
+        });
+
+        // Open first accordion by default
+        if(accordions.length > 0) {
+            accordions[0].click();
+        }
+
+        // Project Search
+        const searchInput = document.getElementById('project-search');
+        const projectList = document.getElementById('projects-list');
+        const projectItems = projectList.querySelectorAll('.accordion-item');
+
+        searchInput.addEventListener('input', function(e) {
+            const searchTerm = e.target.value.toLowerCase();
+            
+            projectItems.forEach(item => {
+                const text = item.textContent.toLowerCase();
+                if (text.includes(searchTerm)) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        });
+
+        // Back to Top Button
+        const backToTopBtn = document.getElementById('back-to-top');
+        
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 500) {
+                backToTopBtn.classList.remove('translate-y-20', 'opacity-0');
+            } else {
+                backToTopBtn.classList.add('translate-y-20', 'opacity-0');
+            }
+        });
+
+        backToTopBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Navbar Background on Scroll
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('shadow-lg');
+            } else {
+                navbar.classList.remove('shadow-lg');
+            }
+        });
+    </script>
+</body>
+</html>
+```
